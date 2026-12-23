@@ -14,6 +14,10 @@
 > **Keep Microsoft Defender on.** HellperShielder works *alongside* your antivirus, it does not replace it.
 > It has no kernel driver, so it checks a file after it appears on disk rather than blocking it beforehand.
 
+## Trailer
+
+https://github.com/user-attachments/assets/be275e3e-dd64-42b1-bcbc-4de5b7befb40
+
 ## Contents
 [Features](#features) · [Install](#install) · [How protection works](#how-protection-works) · [Privacy](#privacy) · [Limitations](#limitations)
 
