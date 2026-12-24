@@ -33,8 +33,9 @@ known malicious file hashes, the date of the last database update and how many f
 ### A clear choice when something is found
 ![Threat window](docs/screenshots/threat.png)
 
-When a threat is detected, a window appears on top of everything: **Quarantine**, **Delete** or **Keep**.
-Nothing happens to the file until you choose. *(The file in this picture is a harmless demo sample.)*
+When a threat is detected, a window appears in the middle of the screen: **Delete** or **Keep** (with an "are you sure?"
+question), plus **Quarantine** while the file is not there yet. **A confirmed threat is deleted if you do not answer within
+10 seconds.** Files found by the protection service are already in quarantine when the window opens. *(The file in this picture is a harmless demo sample.)*
 
 ### Scan — files, installers, folders
 ![Scan log](docs/screenshots/scan.png)
@@ -93,7 +94,11 @@ update the database, pause protection (15 minutes, 1 hour or until you turn it b
 
 - Requires 64-bit Windows 10 or 11. Nothing else to install.
 - The installer is not code-signed, so Windows SmartScreen may warn about an unknown publisher.
-- Administrator rights are optional; Windows asks once. They are needed to remove programs installed for all users.
+- **The installer (and the update to 0.0.12) asks for administrator rights**, installs a Windows service
+  (`HellperShielderService`) and turns on [Microsoft Sysmon](https://learn.microsoft.com/sysinternals/downloads/sysmon)
+  (the built-in Windows feature, or a download from Microsoft). By installing or updating you accept the
+  [Sysmon licence](https://learn.microsoft.com/sysinternals/license-terms). They cannot be switched off inside the program.
+  Windows may need a restart before Sysmon events start to arrive.
 - Remove HellperShielder any time from Windows **Installed apps**.
 - The program checks for a new version when it starts; downloaded updates are verified against the author's signature.
 
@@ -108,6 +113,7 @@ update the database, pause protection (15 minutes, 1 hour or until you turn it b
 | **Archives** | Looks inside ZIP and Office files, guards against zip bombs |
 | **Decoy files** | Raise an alarm if something tampers with them, a typical ransomware sign |
 
+The protection service starts with Windows and, using Sysmon events, checks new executable files wherever they appear.
 New files in Downloads, on the Desktop and in Temp are checked right away. A downloaded program is paused while it
 is being checked when you launch it, and a malicious one is stopped.
 
