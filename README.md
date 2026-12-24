@@ -109,6 +109,8 @@ update the database, pause protection (15 minutes, 1 hour or until you turn it b
 | **AMSI** | Asks your installed antivirus (e.g. Defender) through the standard Windows interface |
 | **Hash database** | SHA-256 hashes of known malicious files, updated weekly |
 | **Rules** | Pattern rules shipped with the program |
+| **YARA rules** | The open [YARA Forge](https://github.com/YARAHQ/yara-forge) core set, run by [YARA](https://github.com/VirusTotal/yara); the service downloads both from GitHub and refreshes the rules weekly |
+| **Behaviour** | Stops a program that mass-creates ransomware-style files and dangerous commands (deleting backups, disabling Defender or recovery, clearing logs); warns about suspicious autorun entries |
 | **Heuristics** | Program structure, packing, digital signature, double extensions |
 | **Archives** | Looks inside ZIP and Office files, guards against zip bombs |
 | **Decoy files** | Raise an alarm if something tampers with them, a typical ransomware sign |
